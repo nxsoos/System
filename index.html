@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A prototype AI request triage and action console." />
+  <title>Relay — AI Decision Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Relay home">
+        <span class="brand-mark"><i></i><i></i><i></i></span>
+        <span>relay</span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a class="nav-item active" href="#"><span class="nav-icon">⌁</span>Decision desk <b id="queueBadge">5</b></a>
+        <a class="nav-item" href="#"><span class="nav-icon">◫</span>Workflows</a>
+        <a class="nav-item" href="#"><span class="nav-icon">◎</span>Customers</a>
+        <a class="nav-item" href="#"><span class="nav-icon">◌</span>Knowledge</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="system-status"><span></span><div><strong>Decision engine</strong><small>All systems normal</small></div></div>
+        <a class="nav-item" href="#"><span class="nav-icon">⚙</span>Settings</a>
+        <div class="profile"><div class="avatar">NS</div><div><strong>Nadia Saleh</strong><small>Operations lead</small></div><button aria-label="Profile menu">•••</button></div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">SATURDAY, 4 JULY</p>
+          <h1>Decision desk</h1>
+          <p>Every request, ranked. Every decision, explained.</p>
+        </div>
+        <div class="header-actions">
+          <button class="icon-button" aria-label="Notifications">♢<span></span></button>
+          <button class="primary-button" id="runNextButton"><span>▶</span> Run next decision</button>
+        </div>
+      </header>
+
+      <section class="metrics" aria-label="Operational capacity">
+        <article><span class="metric-icon violet">◒</span><div><small>Open requests</small><strong id="openCount">5</strong></div><em id="urgentCount">3 urgent</em></article>
+        <article><span class="metric-icon mint">◷</span><div><small>Today's slots</small><strong id="slotCount">3</strong></div><em>of 12 remaining</em></article>
+        <article><span class="metric-icon amber">♙</span><div><small>Staff available</small><strong>2</strong></div><div class="faces"><span>MA</span><span>OK</span></div></article>
+        <article><span class="metric-icon blue">↗</span><div><small>AI resolution rate</small><strong id="resolutionRate">40%</strong></div><em class="positive">↑ 8% this week</em></article>
+      </section>
+
+      <section class="workspace">
+        <div class="queue-panel">
+          <div class="section-heading">
+            <div><h2>Priority queue</h2><p>Arrived together · ranked by impact, urgency and policy risk</p></div>
+            <div class="filter"><button class="active" data-filter="all">All <span>5</span></button><button data-filter="urgent">Urgent <span>3</span></button></div>
+          </div>
+          <div class="queue-guide">
+            <div><span class="batch-pulse"></span><strong>Same-time batch</strong><small>Waiting time is not used in ranking</small></div>
+            <div class="decision-legend" aria-label="Decision types"><span class="resolve">AI resolves</span><span class="assign">Assign</span><span class="escalate">Escalate</span></div>
+          </div>
+          <div id="requestList" class="request-list"></div>
+        </div>
+
+        <aside class="decision-panel" id="decisionPanel" aria-live="polite"></aside>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span>✓</span><div><strong id="toastTitle">Action completed</strong><p id="toastMessage"></p></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
